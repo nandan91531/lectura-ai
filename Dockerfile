@@ -11,10 +11,13 @@ WORKDIR /app
 
 # Copy requirements and install Python packages
 COPY requirements.txt .
+# Install PyTorch CPU-only first to prevent downloading 2GB+ CUDA binaries on cloud build
+RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
 RUN pip install --no-cache-dir -r requirements.txt uvicorn fastapi python-multipart
 
-# Pre-download Whisper base model so runtime transcription is instant
+# Pre-download Whisper base model and Sentence-Transformers so runtime is fast
 RUN python -c "import whisper; whisper.load_model('base')"
+RUN python -c "from langchain_huggingface import HuggingFaceEmbeddings; HuggingFaceEmbeddings(model_name='sentence-transformers/all-MiniLM-L6-v2')"
 
 # Copy project code
 COPY . .

@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: lectura-ai
+    runtime: docker
+    plan: free
+    region: oregon
+    envVars:
+      - key: MISTRAL_API_KEY
+        sync: false
+      - key: PYTHONUNBUFFERED
+        value: "1"
+
