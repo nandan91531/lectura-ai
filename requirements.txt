@@ -1,33 +1,30 @@
-# FastAPI Backend Server & Web API
+# FastAPI backend
 fastapi>=0.110.0
 uvicorn>=0.28.0
 python-multipart>=0.0.9
 
-# Audio Input & Processing (YouTube URLs / uploaded files)
+# Audio download & chunking
 yt-dlp>=2024.8.6
 pydub>=0.25.1
-ffmpeg-python>=0.2.0
 
-# Local Whisper Transcription & PyTorch
+# Speech-to-text
 openai-whisper>=20231117
 torch>=2.2.0
 
-# LangChain & Mistral AI Integration
+# LangChain & Mistral
 langchain>=0.3.0
 langchain-core>=0.3.0
 langchain-community>=0.3.0
 langchain-mistralai>=0.2.0
 langchain-text-splitters>=0.3.0
 
-# RAG Engine: ChromaDB & HuggingFace Embeddings
+# Vector store & embeddings
 chromadb>=0.5.5
 langchain-chroma>=0.1.4
 langchain-huggingface>=0.1.0
 sentence-transformers>=3.0.0
 
-# Export Notes (PDF / TXT)
+# Export & config
 fpdf2>=2.8.0
-
-# Configuration & Data Validation
 python-dotenv>=1.0.1
 pydantic>=2.8.0

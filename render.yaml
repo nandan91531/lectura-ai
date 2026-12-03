@@ -4,6 +4,7 @@ services:
     runtime: docker
     plan: free
     region: oregon
+    healthCheckPath: /health
     envVars:
       - key: MISTRAL_API_KEY
         sync: false
